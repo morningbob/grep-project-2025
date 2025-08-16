@@ -16,6 +16,7 @@ def match_pattern(input_line, pattern):
     else:
         raise RuntimeError(f"Unhandled pattern: {pattern}")
 '''
+something
 def match_pattern(input_line, pattern):
     if len(pattern) == 1:
         return pattern in input_line
