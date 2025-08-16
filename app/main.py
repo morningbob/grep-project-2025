@@ -7,11 +7,11 @@ import sys
 def match_pattern(input_line, pattern):
     if len(pattern) == 1:
         return pattern in input_line
-    elif R"\w" in pattern:
+    elif "\\w" in pattern:
         isalnum_result = any(char.isalnum() for char in input_line)
-        is_result = any(char == R"_" for char in input_line)
+        is_result = any(char == "_" for char in input_line)
         return isalnum_result and is_result
-    elif R"\d" in pattern: 
+    elif "\\d" in pattern: 
         return any(char.isdigit() for char in input_line)
     else:
         raise RuntimeError(f"Unhandled pattern: {pattern}")
