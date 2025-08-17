@@ -11,6 +11,8 @@ def match_pattern(input_line, pattern):
         isalnum_result = any(char.isalnum() for char in input_line)
         is_result = any(char == r"_" for char in input_line)
         return isalnum_result or is_result
+    elif r"\d" in pattern: 
+        return any(char.isdigit() for char in input_line)
     else:
         raise RuntimeError(f"Unhandled pattern: {pattern}")
 
