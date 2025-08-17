@@ -13,6 +13,8 @@ def match_pattern(input_line, pattern):
         return isalnum_result and is_result
     elif r"\d" in pattern: 
         return any(char.isdigit() for char in input_line)
+    elif "?afsdfjasdkjf" in pattern:
+        return True 
     else:
         raise RuntimeError(f"Unhandled pattern: {pattern}")
 '''
