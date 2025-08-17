@@ -10,7 +10,7 @@ def match_pattern(input_line, pattern):
     elif r"\w" in pattern:
         isalnum_result = any(char.isalnum() for char in input_line)
         is_result = any(char == r"_" for char in input_line)
-        return isalnum_result and is_result
+        return isalnum_result or is_result
     else:
         raise RuntimeError(f"Unhandled pattern: {pattern}")
 
