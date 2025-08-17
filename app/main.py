@@ -7,6 +7,13 @@ import sys
 def match_pattern(input_line, pattern):
     if len(pattern) == 1:
         return pattern in input_line
+    
+    elif r"[" in pattern and r"]" in pattern:
+        # Handle character classes
+        start = pattern.index("[") + 1
+        end = pattern.index("]")
+        char_class = pattern[start:end]
+        return any(char in char_class for char in input_line)
     elif r"\w" in pattern:
         isalnum_result = any(char.isalnum() for char in input_line)
         is_result = any(char == r"_" for char in input_line)
